@@ -403,11 +403,17 @@ function redrawToday(){
   let picked=drawToday();
   S.today={date:t, ids:picked.map(q=>q.id)}; saveState(); timerReset(); render(); toast(picked.length+'문제를 다시 뽑았습니다');
 }
+function qTitle(q){
+  const raw=(q.q||'').replace(/\s+/g,' ').trim();
+  if(raw.length>=10) return esc(raw);
+  if(q.t) return `📷 자료 문제 · ${esc(q.t)}`;
+  return `제${q.s}회 ${q.n}번`;
+}
 function qRow(q,i){
   const st=S.solved[q.id], mark=S.marks.includes(q.id), w=isWrong(q.id);
   return `<button class="qrow" onclick="startSession('today',${i})">
     <div class="qno">${i+1}</div>
-    <div class="qm"><div class="qt">${esc(q.q).slice(0,80)||('제'+q.s+'회 '+q.n+'번')}</div>
+    <div class="qm"><div class="qt">${qTitle(q)}</div>
       <div class="qs">${eraChip(q.e)}<span>제${q.s}회 · ${q.n}번 · ${q.p}점</span>
       ${st?(st.ok?'<span class="tag ok">정답</span>':'<span class="tag no">오답</span>'):''}${w?'<span class="tag no">오답노트</span>':''}${mark?'<span class="tag mark">★</span>':''}</div></div>
     <div class="arrow" style="color:#b9c0d4">›</div></button>`;
@@ -484,7 +490,7 @@ function listRow(q){
   const st=S.solved[q.id];
   return `<button class="qrow" onclick="openQ('${q.id}')">
     <div class="qno">${q.n}</div>
-    <div class="qm"><div class="qt">${esc(q.q).slice(0,90)||('제'+q.s+'회 '+q.n+'번')}</div>
+    <div class="qm"><div class="qt">${qTitle(q)}</div>
       <div class="qs"><span>제${q.s}회 · ${q.n}번 · ${q.p}점</span>
         ${st?(st.ok?'<span class="tag ok">정답</span>':'<span class="tag no">오답</span>'):''}
         ${isWrong(q.id)?'<span class="tag no">오답노트</span>':''}
@@ -536,7 +542,7 @@ function viewWrong(){
     ${list.length?`<div class="row" style="margin-bottom:12px"><button class="btn" style="flex:1" onclick="startSession('wrong')">오답 ${list.length}문제 다시 풀기</button></div>`:''}
     <div class="filterbar">${[['all','전체'],['era','시대별 보기']].map(([k,v])=>`<button class="chip ${wrongFilter===k?'on':''}" onclick="wrongFilter='${k}';render()">${v}</button>`).join('')}</div>
     ${list.length?list.map((q,i)=>`${wrongFilter==='era'&&(i===0||list[i-1].e!==q.e)?`<div class="section-title">${ERAS[q.e]}</div>`:''}<div class="qrow"><button class="qno" onclick="openQ('${q.id}')">${q.n}</button>
-      <button class="qm" style="text-align:left;background:none" onclick="openQ('${q.id}')"><div class="qt">${esc(q.q).slice(0,90)||('제'+q.s+'회 '+q.n+'번')}</div>
+      <button class="qm" style="text-align:left;background:none" onclick="openQ('${q.id}')"><div class="qt">${qTitle(q)}</div>
         <div class="qs">${eraChip(q.e)}<span>제${q.s}회 · ${q.n}번</span>${(S.solved[q.id]&&S.solved[q.id].ok)?'<span class="tag ok">이후 정답</span>':''}</div></button>
       <button class="chip" onclick="resolveWrong('${q.id}')">해결됨</button></div>`).join('')
       :'<div class="empty">오답이 없습니다.<br>문제를 풀면 틀린 문제가 여기에 모입니다.</div>'}

@@ -151,3 +151,28 @@ test('timer pause, reset and expiry keep display state consistent', () => {
   assert.equal(a.run('timerState.left'),0);
   assert.equal(a.run('timerState.running'),false);
 });
+
+test('all 32 short scan question titles show their topic', () => {
+  const a=app();
+  const short=a.run("DATA.filter(q=>(q.q||'').replace(/\\s+/g,' ').trim().length<10)");
+  assert.equal(short.length,32);
+  for(const q of short){
+    assert.equal(a.run(`qTitle(BY_ID[${JSON.stringify(q.id)}])`),'📷 자료 문제 · '+q.t,q.id);
+  }
+});
+
+test('today, question lists and wrong notes share the improved title', () => {
+  const a=app();
+  const title='📷 자료 문제 · 동예의 제천 행사';
+  assert.ok(a.run('qRow(BY_ID["63-02"],0)').includes(title));
+  assert.ok(a.run('listRow(BY_ID["63-02"])').includes(title));
+  a.run('S.wrong=["63-02"]');
+  assert.ok(a.run('viewWrong()').includes(title));
+});
+
+test('titles escape markup, preserve complete questions, and have a fallback', () => {
+  const a=app();
+  assert.equal(a.run('qTitle({q:"다음",t:"<자료>&"})'),'📷 자료 문제 · &lt;자료&gt;&amp;');
+  assert.equal(a.run('qTitle({q:"",s:63,n:2})'),'제63회 2번');
+  assert.equal(a.run('qTitle({q:"다음 자료에 대한 설명은?",t:"다른 제목"})'),'다음 자료에 대한 설명은?');
+});
