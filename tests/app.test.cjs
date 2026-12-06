@@ -1,0 +1,153 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+function app(saved = null) {
+  const elements = new Map();
+  const storage = new Map(saved ? [['kh_state_v1', JSON.stringify(saved)]] : []);
+  let now = Date.now();
+  class Clock extends Date { static now() { return now; } }
+  const ctx = vm.createContext({
+    Date: Clock, console,
+    document: {
+      getElementById(id) {
+        if (!elements.has(id)) elements.set(id, {innerHTML:'', textContent:'', style:{}, classList:{add(){},remove(){},toggle(){}}, scrollIntoView(){},remove(){}});
+        return elements.get(id);
+      },
+      addEventListener(){},
+    },
+    localStorage: {getItem:k=>storage.get(k)||null, setItem:(k,v)=>storage.set(k,v)},
+    setTimeout:()=>1, clearTimeout(){}, setInterval:()=>1, clearInterval(){},
+    window:{scrollTo(){}},
+  });
+  let reader;
+  ctx.FileReader=class {constructor(){reader=this;}readAsText(){}};
+  vm.runInContext(script, ctx);
+  return {run:s=>vm.runInContext(s,ctx), storage, advance:ms=>{now+=ms;}, import(value){
+    ctx.upload={files:[{}],value:'backup.json'};
+    vm.runInContext('importData(upload)',ctx);
+    reader.result=JSON.stringify(value);reader.onload();
+  }};
+}
+
+test('all 1,000 questions, points, answers, and case-sensitive image paths are valid', () => {
+  const a = app();
+  const data = a.run('DATA');
+  assert.equal(data.length, 1000);
+  assert.equal(new Set(data.map(q=>q.id)).size, 1000);
+  const files = new Set(fs.readdirSync(path.join(root,'images')));
+  for (let s=62;s<=81;s++) {
+    const qs = data.filter(q=>q.s===s);
+    assert.equal(qs.length,50);
+    assert.equal(qs.reduce((sum,q)=>sum+q.p,0),100);
+  }
+  for (const q of data) {
+    assert.ok(Number.isInteger(q.a) && q.a>=0 && q.a<=5, q.id);
+    for (const key of ['img','fig']) if(q[key]) assert.ok(files.has(q[key]),q[key]);
+  }
+});
+
+test('opening today does not count unanswered questions as solved', () => {
+  const a = app();
+  a.run('ensureToday()');
+  assert.match(a.run('viewHome()'), /오늘 푼 문제<b>0 \/ 10/);
+});
+
+test('exclude solved applies immediately and after a date change', () => {
+  const a = app();
+  a.run("DATA.slice(0,990).forEach(q=>S.solved[q.id]={d:todayStr(),ok:true}); view={name:'today'}; toggleExclude();");
+  assert.equal(a.run('ensureToday().length'),10);
+  assert.equal(a.run('ensureToday().some(q=>S.solved[q.id])'),false);
+  a.run('S.today.date="2000-01-01"');
+  assert.equal(a.run('ensureToday().some(q=>S.solved[q.id])'),false);
+});
+
+test('resume includes prior answers in the result score', () => {
+  const a = app();
+  a.run("startSession('session',0,62); answer('62-01',1); startSession('session',0,62,true)");
+  assert.equal(a.run('solve.idx'),1);
+  assert.equal(a.run('solve.answered["62-01"].ok'),true);
+  assert.equal(a.run('solve.answered["62-01"].pick'),1);
+  a.run('finishSession()');
+  assert.match(a.run('document.getElementById("scorebox").innerHTML'), /1 <small>\/ 100점/);
+});
+
+test('answering again preserves the earlier date history', () => {
+  const a = app({solved:{'62-01':{d:'2020-01-01',ok:false}},wrong:['62-01']});
+  a.run("openQ('62-01');answer('62-01',1)");
+  assert.equal(a.run('datesMap()["2020-01-01"][0]'),'62-01');
+  assert.equal(a.run('S.history["2020-01-01"]["62-01"].ok'),false);
+  assert.equal(a.run('S.history[todayStr()]["62-01"].ok'),true);
+});
+
+test('invalid backups cannot be persisted or injected into rendered markup', () => {
+  const a = app();
+  for(const bad of [{wrong:{}},{marks:'oops'},{solved:{'62-01':{d:'<img src=x>',ok:true}}},{notes:{'62-01':{}}},[]]) {
+    assert.throws(()=>a.run(`normalizeState(${JSON.stringify(bad)})`));
+  }
+  const corrupt = app({wrong:{}});
+  assert.equal(corrupt.run('S.wrong.length'),0);
+  assert.equal(a.run('normalizeState({solved:{},wrong:[],marks:[],notes:{}}).wrong.length'),0);
+});
+
+test('timer uses elapsed time and is visible while solving', () => {
+  const a = app();
+  a.run("startSession('today');timerToggle()");
+  a.advance(65000);
+  a.run('timerTick()');
+  assert.equal(a.run('timerState.left'),535);
+  assert.match(a.run('viewSolve()'),/id="timerText"/);
+});
+
+test('wrong-note era view changes the grouping', () => {
+  const a = app();
+  a.run("S.wrong=['62-01','62-03']; wrongFilter='era'");
+  assert.match(a.run('viewWrong()'),/section-title/);
+});
+
+test('fewer than ten unsolved questions never produces duplicates or solved questions', () => {
+  const a=app();
+  a.run('DATA.slice(0,997).forEach(q=>S.solved[q.id]={d:todayStr(),ok:true});S.excludeSolved=true');
+  assert.equal(a.run('drawToday().length'),3);
+  assert.equal(a.run('new Set(drawToday().map(q=>q.id)).size'),3);
+  a.run('DATA.forEach(q=>S.solved[q.id]={d:todayStr(),ok:true})');
+  assert.equal(a.run('drawToday().length'),0);
+});
+
+test('invalid import leaves current memory and storage intact', () => {
+  const a=app();
+  a.run("openQ('62-01');answer('62-01',1)");
+  const before=a.storage.get('kh_state_v1');
+  a.import({wrong:{}});
+  assert.equal(a.storage.get('kh_state_v1'),before);
+  assert.equal(a.run('S.solved["62-01"].ok'),true);
+  a.import({solved:{'62-02':{d:'2020-01-01',ok:false}},wrong:['62-02']});
+  assert.equal(a.run('S.history["2020-01-01"]["62-02"].ok'),false);
+  assert.equal(a.run('view.name'),'home');
+});
+
+test('saved state round trip preserves history, notes, marks, and answers', () => {
+  const a=app();
+  a.run("openQ('62-01');answer('62-01',1);S.notes['62-01']='복습 메모 <본문>';S.marks=['62-01'];saveState()");
+  const b=app(JSON.parse(a.storage.get('kh_state_v1')));
+  assert.equal(b.run('S.solved["62-01"].pick'),1);
+  assert.equal(b.run('S.notes["62-01"]'),'복습 메모 <본문>');
+  assert.equal(b.run('S.marks[0]'),'62-01');
+  assert.equal(b.run('Object.keys(S.history).length'),1);
+});
+
+test('timer pause, reset and expiry keep display state consistent', () => {
+  const a=app();
+  a.run('timerStart()');a.advance(7000);a.run('timerStop()');
+  assert.equal(a.run('timerState.left'),593);
+  a.advance(10000);a.run('timerTick()');
+  assert.equal(a.run('timerState.left'),593);
+  a.run('timerReset();timerStart()');a.advance(601000);a.run('timerTick()');
+  assert.equal(a.run('timerState.left'),0);
+  assert.equal(a.run('timerState.running'),false);
+});
