@@ -1,0 +1,17 @@
+{
+  "session":62,
+  "verifiedCount":50,
+  "answerAndPointCheck":"공식 정답표와 50문항 모두 일치",
+  "method":"공식 문제지 원문 및 선지를 기존 해설과 대조하고 필요한 유물 이미지를 확인했다. 오류가 있는 해설과 주제를 교정하고 전체 문항의 시대·주제를 분류했다.",
+  "majorFindings":["62-26 중종을 명종으로 교정","62-27 조선 전기 과학 유산이라는 설명을 정조의 수원 화성으로 교정","62-16 무신정변 원인 대신 조위총의 난의 배경을 설명하도록 교정","62-49~50 관리 선발 제도의 실제 사료와 공통 지문을 복원"],
+  "supportingUrls":[
+    "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202212030114524850",
+    "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202212030114526171",
+    "https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_080_0040",
+    "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i304210",
+    "https://contents.history.go.kr/mobile/tg/view.do?levelId=tg_001_0060",
+    "https://contents.history.go.kr/front/km/view.do?levelId=km_024_0050_0040_0010",
+    "https://contents.history.go.kr/mobile/km/view.do?levelId=km_027_0050_0010_0050",
+    "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_10&levelId=kc_n101160"
+  ]
+}

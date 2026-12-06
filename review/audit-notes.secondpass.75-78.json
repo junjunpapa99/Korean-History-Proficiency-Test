@@ -1,0 +1,775 @@
+{
+  "sessions": [
+    75,
+    76,
+    77,
+    78
+  ],
+  "scope": "1차 corrections 파일에서 x를 수정하지 않았던 90문항만 공식 문제지 OCR/이미지의 실제 선지와 대조. 이미 x를 수정한 문항은 재검토 범위에서 제외.",
+  "verifiedCount": 90,
+  "verifiedIds": [
+    "75-05",
+    "75-10",
+    "75-11",
+    "75-13",
+    "75-16",
+    "75-17",
+    "75-20",
+    "75-21",
+    "75-24",
+    "75-25",
+    "75-26",
+    "75-27",
+    "75-30",
+    "75-31",
+    "75-34",
+    "75-35",
+    "75-36",
+    "75-44",
+    "75-45",
+    "75-48",
+    "76-01",
+    "76-05",
+    "76-06",
+    "76-07",
+    "76-13",
+    "76-14",
+    "76-15",
+    "76-16",
+    "76-22",
+    "76-23",
+    "76-24",
+    "76-25",
+    "76-26",
+    "76-29",
+    "76-30",
+    "76-31",
+    "76-32",
+    "76-33",
+    "76-35",
+    "76-38",
+    "76-39",
+    "76-41",
+    "76-42",
+    "76-43",
+    "76-45",
+    "76-48",
+    "76-49",
+    "77-09",
+    "77-10",
+    "77-11",
+    "77-12",
+    "77-19",
+    "77-20",
+    "77-21",
+    "77-22",
+    "77-23",
+    "77-24",
+    "77-25",
+    "77-26",
+    "77-28",
+    "77-29",
+    "77-31",
+    "77-32",
+    "77-34",
+    "77-35",
+    "77-37",
+    "77-38",
+    "77-40",
+    "77-43",
+    "77-44",
+    "77-45",
+    "77-46",
+    "77-49",
+    "78-03",
+    "78-11",
+    "78-12",
+    "78-15",
+    "78-16",
+    "78-18",
+    "78-24",
+    "78-25",
+    "78-29",
+    "78-31",
+    "78-33",
+    "78-37",
+    "78-40",
+    "78-44",
+    "78-45",
+    "78-46",
+    "78-47"
+  ],
+  "changedIds": [
+    "75-30",
+    "76-29",
+    "76-30",
+    "76-31",
+    "76-32",
+    "76-33",
+    "76-38",
+    "76-39",
+    "76-49",
+    "77-26",
+    "77-32",
+    "77-34",
+    "77-37",
+    "77-46",
+    "78-03",
+    "78-24",
+    "78-37",
+    "78-46"
+  ],
+  "explanationChangeCount": 17,
+  "classificationChangeCount": 1,
+  "changes": [
+    {
+      "id": "75-30",
+      "reason": "③ 러시아의 절영도 조차 요구를 단순히 1880년대로 적은 기존 해설을 1897년 본격 조차 요구와 독립협회 반대 운동의 맥락으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "대외 관계·전쟁",
+        "x": "밑줄 그은 전쟁은 러일전쟁이다. 전쟁 기간에 일본이 독도를 불법 편입하였다(1905). ① 1896년, ③ 1880년대, ④ 1882년, ⑤ 1866년의 일이다."
+      },
+      "after": {
+        "x": "포츠머스 조약으로 끝난 전쟁은 러일 전쟁(1904~1905)이다. 전쟁 중인 1905년 일본이 독도를 불법 편입하였다. 러시아의 절영도 조차 요구는 1897년부터 본격화되어 독립협회의 반대 운동을 불러온 일로, 러일 전쟁 이전이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/front/tg/view.do?ganada=%EC%9E%90&levelId=tg_004_0860&pageUnit=20&treeId=0106"
+      ],
+      "officialSources": [
+        {
+          "session": 75,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202508091211578890",
+          "file": "75-questions.pdf"
+        },
+        {
+          "session": 75,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202508091211596241",
+          "file": "75-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-29",
+      "reason": "④ 김기수의 제1차 수신사 파견을 1880년으로 잘못 표기. 1876년으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "정치·제도",
+        "x": "밑줄 그은 중건 시기는 흥선대원군 집권기이다. 한성근 부대가 문수산성에서 항전하였다(병인양요). ① 1894년, ② 철종, ③ 1885년, ④ 1880년이다."
+      },
+      "after": {
+        "x": "원납전을 거두어 경복궁을 중건한 것은 흥선대원군 집권기이다. 이 시기인 1866년 병인양요 때 한성근 부대가 문수산성에서 프랑스군에 항전하였다. ④의 김기수 수신사 파견은 1880년이 아니라 강화도 조약 체결 직후인 1876년의 일이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/mobile/tg/view.do?ganada=&levelId=tg_004_0510&pageUnit=10&subjectCode=tg_age_60&tabId=01"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-30",
+      "reason": "⑤ 외국인 재정 고문을 두는 제1차 한일 협약의 연도를 1905년으로 오기. 1904년으로 교정. 부산·원산 개항을 모두 1876년으로 묶던 모호한 보충 설명 제거.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "대외 관계·전쟁",
+        "x": "밑줄 그은 장정은 조청 상민 수륙 무역 장정이다. 임오군란을 계기로 체결되었다(1882). ② 조미 조약, ③ 조일 통상 장정, ④ 1876년, ⑤ 1905년이다."
+      },
+      "after": {
+        "x": "청 상인의 한성과 양화진 진출을 허용한 장정은 임오군란을 계기로 체결된 조청 상민 수륙 무역 장정(1882)이다. 거중 조정은 조미 수호 통상 조약, 방곡령의 조건은 조일 통상 장정에 규정되었다. ⑤의 외국인 재정 고문은 1905년이 아니라 제1차 한일 협약(1904)의 내용이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/front/hm/view.do?levelId=hm_121_0150"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-31",
+      "reason": "②를 국채 보상 운동으로 잘못 연결했고, ④ 남한 대토벌 작전을 1920년, ⑤ 박규수 안핵사 파견을 1880년으로 오기. 각각 민립 대학 설립 운동·1909년·1862년으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "경제·사회",
+        "x": "(가) 운동은 동학 농민 운동이다. 집강소를 중심으로 폐정 개혁안을 실천하였다. ① 보안회, ② 국채 보상 운동, ④ 1920년, ⑤ 1880년이다."
+      },
+      "after": {
+        "x": "전봉준 공초·사발통문은 1894년 동학 농민 운동의 기록이다. 농민군은 전주 화약 이후 집강소를 설치하고 폐정 개혁을 추진하였다. ②는 민립 대학 설립 운동에 대한 설명이며, ④ 남한 대토벌 작전은 1909년, ⑤ 박규수의 안핵사 파견은 임술 농민 봉기가 일어난 1862년의 일이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/front/tg/view.do?ganada=%EC%A0%84%EC%B2%B4&levelId=tg_004_0210&pageUnit=20&treeId=0106",
+        "https://contents.history.go.kr/front/hm/view.do?levelId=hm_124_0100"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-32",
+      "reason": "① 고종 강제 퇴위 반대 운동의 단체를 대한협회로 오인. 대한자강회로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "독립운동",
+        "x": "(가) 단체는 독립협회이다. 관민 공동회를 개최하여 헌의 6조를 결의하였다. ① 대한협회, ② 천도교, ③ 신한청년당, ⑤ 신민회이다."
+      },
+      "after": {
+        "x": "독립관에서 토론회를 열고 의회 설립을 추진한 단체는 독립협회이다. 1898년 관민 공동회를 개최하여 헌의 6조를 결의하였다. ① 고종 강제 퇴위 반대 운동을 주도한 단체는 대한협회가 아니라 대한자강회이며, ⑤ 태극 서관 운영은 신민회의 활동이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_121_0060"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-33",
+      "reason": "③ 기기창 설립을 영선사 파견 연도인 1881년으로 오기. 1883년 설치 추진과 1887년 완공을 구별.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "경제·사회",
+        "x": "밑줄 그은 개혁은 광무개혁이다. 토지 소유권을 확인해 주는 지계를 발급하였다. ①·②·⑤는 갑오개혁, ③은 1881년이다."
+      },
+      "after": {
+        "x": "구본신참을 내세워 원수부·무관 학교 등을 설치한 개혁은 대한제국의 광무개혁이다. 양전 사업을 추진하고 토지 소유권을 확인하는 지계를 발급하였다. 군국기무처·8아문·홍범 14조는 갑오개혁과 관련된다. 기기창은 1883년 설치가 추진되어 1887년 완공되었으며 광무개혁 이전의 시설이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/front/tg/view.do?levelId=tg_004_0190"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-38",
+      "reason": "⑤ 국권 반환 요구서 제출을 의열단의 계획이라고 오인. 독립의군부의 활동으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "독립운동",
+        "x": "(가) 단체는 의열단이다. 조선 혁명 선언을 통해 이념과 활동 방침을 밝혔다. ① 신흥무관학교, ② 임시정부, ③ 한인 애국단, ⑤ 의열단의 계획이다."
+      },
+      "after": {
+        "x": "김원봉·윤세주 등이 1919년 지린에서 조직한 단체는 의열단이다. 신채호가 작성한 조선 혁명 선언을 통해 활동의 이념과 방침을 밝혔다. ⑤ 조선 총독 등에 국권 반환 요구서를 제출하려 한 단체는 독립의군부이며 의열단이 아니다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/mobile/tg/view.do?ganada=&levelId=tg_004_1630&pageUnit=10&subjectCode=tg_ty_020&tabId=02"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-39",
+      "reason": "④ 신간회의 진상 조사단 파견을 원산 총파업과 연결. 실제 해당 선지는 광주 학생 항일 운동을 가리키므로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "경제·사회",
+        "x": "밑줄 그은 운동은 물산 장려 운동이다. 자작회, 토산 애용 부인회 등이 활동하였다. ① 국채 보상 운동, ② 6·10 만세 운동, ④ 원산 총파업, ⑤ 1931년이다."
+      },
+      "after": {
+        "x": "조만식이 평양에서 시작하고 내 살림 내 것으로 등의 구호를 내세운 운동은 물산 장려 운동이다. 자작회와 토산 애용 부인회 등이 국산품 애용에 참여하였다. ④ 신간회의 진상 조사단 파견은 광주 학생 항일 운동(1929)과 관련되며, ⑤ 강주룡의 고공 농성은 1931년의 일이다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/front/nh/view.do?levelId=nh_049_0040_0060_0050_0030"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "76-49",
+      "reason": "④ 개성 남북 경제 협력 협의 사무소 개설을 2003년으로 오기. 2005년 10월 28일 개소로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 6,
+        "subject": "민주화·통일",
+        "x": "뉴스가 보도된 정부는 노태우 정부이다. 남북한이 유엔에 동시 가입하였다(1991). ① 1972년, ③ 1998년, ④ 2003년, ⑤ 1985년이다."
+      },
+      "after": {
+        "x": "7·7 선언과 헝가리 방문 등 북방 외교를 추진한 정부는 노태우 정부이다. 1991년 남북한이 유엔에 동시 가입하였다. ④ 개성의 남북 경제 협력 협의 사무소 개설은 2003년이 아니라 노무현 정부 때인 2005년의 일이다."
+      },
+      "supportingUrls": [
+        "https://dialogue.unikorea.go.kr/ukd/ca/usrtalkmanage/View.do?agreement_type=&id=216&tab=5",
+        "https://m.korea.kr/expertWeb/resources/files/data/document_file/2009/2010%20%ED%86%B5%EC%9D%BC%EB%B0%B1%EC%84%9C.pdf#page=95"
+      ],
+      "officialSources": [
+        {
+          "session": 76,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138534030",
+          "file": "76-questions.pdf"
+        },
+        {
+          "session": 76,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202510180138535251",
+          "file": "76-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "77-26",
+      "reason": "⑤ 지부복궐척화의소를 이항로의 상소로 오인. 최익현의 1876년 상소로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 4,
+        "subject": "문화·사상",
+        "x": "(가)는 박제가이다. 박제가는 규장각 검서관으로 무예도보통지 편찬에 참여하였다. ① 정제두, ② 정약용, ③ 김정희, ⑤ 이항로이다."
+      },
+      "after": {
+        "x": "청의 문물과 제도를 소개한 북학의의 저자는 박제가이다. 그는 규장각 검서관으로 활동하며 무예도보통지 편찬에 참여하였다. ⑤ 지부복궐척화의소를 올려 강화도 조약 체결에 반대한 인물은 이항로가 아니라 최익현이다."
+      },
+      "supportingUrls": [
+        "https://www.nahf.or.kr/web/portal/webzine/774/27225"
+      ],
+      "officialSources": [
+        {
+          "session": 77,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071228075140",
+          "file": "77-questions.pdf"
+        },
+        {
+          "session": 77,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071050519721",
+          "file": "77-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "77-32",
+      "reason": "② 박달학원의 소재지를 연해주로 오기. 1913년 중국 상하이 프랑스 조계에 신규식이 설립한 교육기관으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "독립운동",
+        "x": "(가) 지역은 하와이이다. 무장 투쟁을 위해 대조선 국민 군단을 결성하였다. ① 서간도, ② 연해주, ④ 도쿄, ⑤ 연해주이다."
+      },
+      "after": {
+        "x": "포와는 하와이를 가리키며, 호놀룰루와 사탕수수 농장은 초기 하와이 이민의 단서이다. 박용만은 하와이에서 대조선 국민군단을 조직하고 군사 훈련을 실시하였다. ② 박달학원은 연해주가 아니라 신규식이 1913년 중국 상하이에 세운 교육기관이다."
+      },
+      "supportingUrls": [
+        "https://encykorea.aks.ac.kr/Article/E0020621"
+      ],
+      "officialSources": [
+        {
+          "session": 77,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071228075140",
+          "file": "77-questions.pdf"
+        },
+        {
+          "session": 77,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071050519721",
+          "file": "77-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "77-34",
+      "reason": "④ 부민관 폭파 의거를 조선 건국 동맹에 연결. 대한애국청년당의 의거로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "독립운동",
+        "x": "(가) 단체는 신민회이다. 대성 학교를 설립하였다. ① 천도교, ③ 독립협회, ④ 조선 건국 동맹, ⑤ 보안회이다."
+      },
+      "after": {
+        "x": "안창호·양기탁 등이 조직하고 태극 서관을 운영한 비밀 결사는 신민회이다. 신민회는 대성 학교·오산 학교를 세워 민족 교육을 전개하였다. ④ 부민관 폭파 의거는 조선 건국 동맹이 아니라 대한애국청년당의 조문기·유만수·강윤국 등이 1945년에 실행한 의거이다."
+      },
+      "supportingUrls": [
+        "https://encykorea.aks.ac.kr/Article/E0024166"
+      ],
+      "officialSources": [
+        {
+          "session": 77,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071228075140",
+          "file": "77-questions.pdf"
+        },
+        {
+          "session": 77,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071050519721",
+          "file": "77-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "77-37",
+      "reason": "밑줄 그은 이 정책을 무단 통치로 잘못 지칭. 실제 자료의 지시어는 토지 조사 사업이며, 무단 통치는 그 사업이 실시된 시기의 통치 방식임을 명확히 함.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "경제·사회",
+        "x": "밑줄 그은 정책은 1910년대 무단 통치이다. 이 시기에는 태형을 집행하는 헌병 경찰의 모습을 볼 수 있었다. ② 대한제국, ③ 1940년대, ④ 1899년, ⑤ 1926년이다."
+      },
+      "after": {
+        "x": "임시 토지 조사국이 추진한 정책은 토지 조사 사업(1910~1918)이다. 이 사업이 실시된 1910년대에는 헌병 경찰제가 시행되었고, 조선 태형령에 따라 조선인에게 태형을 가하였다. 따라서 태형을 집행하는 헌병 경찰이 적절하다."
+      },
+      "supportingUrls": [
+        "https://contents.history.go.kr/front/km/view.do?levelId=km_026_0060_0020_0010_0020"
+      ],
+      "officialSources": [
+        {
+          "session": 77,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071228075140",
+          "file": "77-questions.pdf"
+        },
+        {
+          "session": 77,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071050519721",
+          "file": "77-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "77-46",
+      "reason": "인물 식별의 배경은 해방 후이지만 정답의 핵심 행위는 여운형의 1944년 조선 건국 동맹 결성. 실제 여러 시대를 비교하는 문항이 아니므로 통시대(7) 대신 개항기·일제(5), 독립운동으로 분류.",
+      "changedFields": [
+        "e",
+        "subject"
+      ],
+      "before": {
+        "e": 7,
+        "subject": "정치·제도",
+        "x": "(가)는 여운형이다. 여운형은 광복에 대비하여 조선 건국 동맹을 결성하였다. ② 이승만, ③ 이승만, ④ 이상설, ⑤ 신채호이다."
+      },
+      "after": {
+        "e": 5,
+        "subject": "독립운동"
+      },
+      "supportingUrls": [],
+      "officialSources": [
+        {
+          "session": 77,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071228075140",
+          "file": "77-questions.pdf"
+        },
+        {
+          "session": 77,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202602071050519721",
+          "file": "77-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "78-03",
+      "reason": "③·④를 부여·동예로 잘못 연결. ③ 위화부·영객부는 신라의 관청, ④ 상가·대로·패자는 고구려의 관직으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 0,
+        "subject": "경제·사회",
+        "x": "(가)는 삼한이다. 삼한에는 신성 지역인 소도가 있었다. ②는 옥저, ③·④는 부여·동예와 관련된다."
+      },
+      "after": {
+        "x": "(가)는 5월과 10월에 제천 행사를 열고 천군이 제사를 주관한 삼한, (나)는 영고를 연 부여이다. 삼한에는 천군이 관장하는 신성 구역인 소도가 있었다. ② 민며느리제는 옥저, ③ 위화부·영객부는 신라, ④ 상가·대로·패자는 고구려, ⑤ 책화는 동예의 특징이다."
+      },
+      "supportingUrls": [],
+      "officialSources": [
+        {
+          "session": 78,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467170",
+          "file": "78-questions.pdf"
+        },
+        {
+          "session": 78,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467941",
+          "file": "78-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "78-24",
+      "reason": "① 연잉군의 왕세제 책봉을 영조의 정책으로, ② 백두산정계비 건립을 선조의 정책으로 오인. 각각 경종·숙종으로 교정하고 다른 오답도 식별.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 4,
+        "subject": "정치·제도",
+        "x": "밑줄 그은 왕은 정조이다. 정조는 문신을 재교육하기 위한 초계문신제를 시행하였다. ① 영조, ② 선조이다."
+      },
+      "after": {
+        "x": "사도세자의 묘를 수원으로 옮겨 현륭원을 조성한 왕은 정조이다. 정조는 초계문신제를 시행하여 젊은 문신을 재교육하였다. ① 연잉군의 왕세제 책봉은 경종 때, ② 백두산정계비 건립은 숙종 때, ③ 훈련도감 창설은 선조 때, ④ 탕평 교서와 탕평비는 영조 때의 일이다."
+      },
+      "supportingUrls": [
+        "https://sillok.history.go.kr/id/wta_10108021_002"
+      ],
+      "officialSources": [
+        {
+          "session": 78,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467170",
+          "file": "78-questions.pdf"
+        },
+        {
+          "session": 78,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467941",
+          "file": "78-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "78-37",
+      "reason": "④ 농광 회사 설립을 1920년대로 오기. 일본의 황무지 개간권 요구에 대응한 1904년으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 5,
+        "subject": "경제·사회",
+        "x": "판결 이후 전국 단위 조직인 조선 농민 총동맹이 결성되었다(1927). ① 1901년, ② 1910년, ④ 1920년대, ⑤ 1915년이다."
+      },
+      "after": {
+        "x": "자료는 고율의 소작료에 저항한 암태도 소작 쟁의 관련 판결이다. 그 이후인 1927년 조선 노농 총동맹이 분리되어 전국 단위 조직인 조선 농민 총동맹이 결성되었다. ④ 농광 회사 설립은 1920년대가 아니라 일본의 황무지 개간권 요구에 맞선 1904년의 일이다."
+      },
+      "supportingUrls": [
+        "https://encykorea.aks.ac.kr/Article/E0013083"
+      ],
+      "officialSources": [
+        {
+          "session": 78,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467170",
+          "file": "78-questions.pdf"
+        },
+        {
+          "session": 78,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467941",
+          "file": "78-answers.pdf"
+        }
+      ]
+    },
+    {
+      "id": "78-46",
+      "reason": "③ 신군부 계엄 확대를 1987년, ④ 야당 총재 국회의원직 제명을 6월 민주 항쟁으로 잘못 연결. 각각 1980년 5·18과 1979년 부마 민주 항쟁으로 교정.",
+      "changedFields": [
+        "x"
+      ],
+      "before": {
+        "e": 6,
+        "subject": "민주화·통일",
+        "x": "(가)는 4·19 혁명이다. 장면 내각이 출범하는 계기가 되었다. ① 1976년, ③ 1987년, ④ 6월 민주 항쟁이다."
+      },
+      "after": {
+        "x": "3·15 부정 선거에 항거하고 김주열의 희생이 계기가 된 민주화 운동은 4·19 혁명이다. 이승만의 하야 이후 개헌과 총선거를 거쳐 장면 내각이 출범하였다. ③ 신군부의 계엄 확대에 대한 저항은 5·18 민주화 운동(1980), ④ 김영삼의 국회의원직 제명에 대한 반발은 부마 민주 항쟁(1979), ⑤ 대통령 직선제 개헌은 6월 민주 항쟁(1987)과 관련된다."
+      },
+      "supportingUrls": [],
+      "officialSources": [
+        {
+          "session": 78,
+          "kind": "questions",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467170",
+          "file": "78-questions.pdf"
+        },
+        {
+          "session": 78,
+          "kind": "answers",
+          "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202605230140467941",
+          "file": "78-answers.pdf"
+        }
+      ]
+    }
+  ],
+  "unchangedIds": [
+    "75-05",
+    "75-10",
+    "75-11",
+    "75-13",
+    "75-16",
+    "75-17",
+    "75-20",
+    "75-21",
+    "75-24",
+    "75-25",
+    "75-26",
+    "75-27",
+    "75-31",
+    "75-34",
+    "75-35",
+    "75-36",
+    "75-44",
+    "75-45",
+    "75-48",
+    "76-01",
+    "76-05",
+    "76-06",
+    "76-07",
+    "76-13",
+    "76-14",
+    "76-15",
+    "76-16",
+    "76-22",
+    "76-23",
+    "76-24",
+    "76-25",
+    "76-26",
+    "76-35",
+    "76-41",
+    "76-42",
+    "76-43",
+    "76-45",
+    "76-48",
+    "77-09",
+    "77-10",
+    "77-11",
+    "77-12",
+    "77-19",
+    "77-20",
+    "77-21",
+    "77-22",
+    "77-23",
+    "77-24",
+    "77-25",
+    "77-28",
+    "77-29",
+    "77-31",
+    "77-35",
+    "77-38",
+    "77-40",
+    "77-43",
+    "77-44",
+    "77-45",
+    "77-49",
+    "78-11",
+    "78-12",
+    "78-15",
+    "78-16",
+    "78-18",
+    "78-25",
+    "78-29",
+    "78-31",
+    "78-33",
+    "78-40",
+    "78-44",
+    "78-45",
+    "78-47"
+  ],
+  "answerAndPointChanges": 0
+}

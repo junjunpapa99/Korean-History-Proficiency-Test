@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-function app(saved = null) {
+function app(saved = null, browser = false, initialRoute = null) {
   const elements = new Map();
   const storage = new Map(saved ? [['kh_state_v1', JSON.stringify(saved)]] : []);
   let now = Date.now();
@@ -25,10 +25,22 @@ function app(saved = null) {
     setTimeout:()=>1, clearTimeout(){}, setInterval:()=>1, clearInterval(){},
     window:{scrollTo(){}},
   });
+  const listeners=new Map();
+  const entries=initialRoute?[JSON.parse(JSON.stringify(initialRoute))]:[];
+  let position=entries.length-1;
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const history={
+    get state(){return position>=0?clone(entries[position]):null;},
+    replaceState(state){if(position<0){entries.push(clone(state));position=0;}else entries[position]=clone(state);},
+    pushState(state){entries.splice(position+1);entries.push(clone(state));position=entries.length-1;},
+    back(){if(position>0){position--;listeners.get('popstate')?.({state:history.state});}},
+    forward(){if(position<entries.length-1){position++;listeners.get('popstate')?.({state:history.state});}},
+  };
+  if(browser){ctx.window.history=history;ctx.window.addEventListener=(name,fn)=>listeners.set(name,fn);}
   let reader;
   ctx.FileReader=class {constructor(){reader=this;}readAsText(){}};
   vm.runInContext(script, ctx);
-  return {run:s=>vm.runInContext(s,ctx), storage, advance:ms=>{now+=ms;}, import(value){
+  return {run:s=>vm.runInContext(s,ctx), storage,history, advance:ms=>{now+=ms;}, import(value){
     ctx.upload={files:[{}],value:'backup.json'};
     vm.runInContext('importData(upload)',ctx);
     reader.result=JSON.stringify(value);reader.onload();
@@ -48,7 +60,7 @@ test('all 1,000 questions, points, answers, and case-sensitive image paths are v
   }
   for (const q of data) {
     assert.ok(Number.isInteger(q.a) && q.a>=0 && q.a<=5, q.id);
-    for (const key of ['img','fig']) if(q[key]) assert.ok(files.has(q[key]),q[key]);
+    for (const key of ['img','fig','context']) if(q[key]) assert.ok(files.has(q[key]),q[key]);
   }
 });
 
@@ -175,4 +187,87 @@ test('titles escape markup, preserve complete questions, and have a fallback', (
   assert.equal(a.run('qTitle({q:"다음",t:"<자료>&"})'),'📷 자료 문제 · &lt;자료&gt;&amp;');
   assert.equal(a.run('qTitle({q:"",s:63,n:2})'),'제63회 2번');
   assert.equal(a.run('qTitle({q:"다음 자료에 대한 설명은?",t:"다른 제목"})'),'다음 자료에 대한 설명은?');
+});
+
+test('browser back returns through app screens and remains at home', () => {
+  const a=app(null,true);
+  a.run("go({name:'session',s:67});sessFilter.kw='정책';openQ('67-47')");
+  a.history.back();
+  assert.equal(a.run('view.name'),'session');
+  assert.equal(a.run('view.s'),67);
+  assert.equal(a.run('sessFilter.kw'),'정책');
+  a.history.back();
+  assert.equal(a.run('view.name'),'home');
+  a.history.back();
+  assert.equal(a.run('view.name'),'home');
+  assert.equal(a.run('navDepth'),1);
+});
+
+test('browser back and forward preserve answers within the same attempt', () => {
+  const a=app(null,true);
+  a.run("startSession('session',46,67);answer('67-47',3);nextQ();answer('67-48',1)");
+  a.history.back();
+  assert.equal(a.run('solve.list[solve.idx].id'),'67-47');
+  assert.equal(a.run('Object.keys(solve.answered).length'),2);
+  a.history.forward();
+  assert.equal(a.run('solve.list[solve.idx].id'),'67-48');
+  assert.equal(a.run('solve.answered["67-47"].pick'),3);
+  const b=app(JSON.parse(a.storage.get('kh_state_v1')),true,a.history.state);
+  assert.equal(b.run('solve.list[solve.idx].id'),'67-48');
+  assert.equal(b.run('solve.answered["67-48"].pick'),1);
+});
+
+test('in-app back button returns to the actual originating list', () => {
+  const a=app(null,true);
+  a.run("go({name:'eralist',e:2});openQ('62-18');backFromSolve()");
+  assert.equal(a.run('view.name'),'eralist');
+  assert.equal(a.run('view.e'),2);
+});
+
+test('all shared passages appear identically on both related questions', () => {
+  const a=app();
+  const pairs=[['62-49','62-50'],['63-47','63-48'],['66-30','66-31'],['67-47','67-48'],['69-47','69-48'],['72-47','72-48']];
+  for(const [first,second] of pairs){
+    const file=a.run(`BY_ID[${JSON.stringify(first)}].context`);
+    assert.ok(file,first);
+    assert.equal(a.run(`BY_ID[${JSON.stringify(second)}].context`),file);
+    for(const id of [first,second]){
+      a.run(`openQ(${JSON.stringify(id)})`);
+      assert.ok(a.run('viewSolve()').includes('images/'+file),id);
+    }
+  }
+});
+
+test('era and subject filters combine and survive browser back', () => {
+  const a=app(null,true);
+  a.run("go({name:'eralist',e:2});setSubject('경제·사회')");
+  assert.equal(a.run('eraFilter.subject'),'경제·사회');
+  assert.ok(a.run('viewEraList()').includes('주제 선택'));
+  a.run("openQ('62-12')");a.history.back();
+  assert.equal(a.run('view.e'),2);
+  assert.equal(a.run('eraFilter.subject'),'경제·사회');
+  a.run("go({name:'eralist',e:3})");
+  assert.equal(a.run('eraFilter.subject'),'all');
+});
+
+test('all answers and points match the official 20 exam keys', () => {
+  const official=JSON.parse(fs.readFileSync(path.join(root,'tests','fixtures','official-answers.json'),'utf8'));
+  const a=app();
+  for(const q of a.run('DATA')){
+    assert.equal(q.a,official[q.s][q.n].a,q.id+' answer');
+    assert.equal(q.p,official[q.s][q.n].p,q.id+' points');
+  }
+});
+
+test('all 1,000 questions have reviewed era and subject classifications', () => {
+  const a=app();
+  for(const q of a.run('DATA')){
+    assert.ok(Number.isInteger(q.e)&&q.e>=0&&q.e<a.run('ERAS.length'),q.id);
+    assert.ok(a.run('SUBJECTS').includes(q.subject),q.id);
+    assert.ok(q.x&&q.t,q.id);
+    if(q.mode==='img')assert.equal(q.c,null,q.id+' unreliable hidden choices removed');
+  }
+  const report=JSON.parse(fs.readFileSync(path.join(root,'review','content-audit.json'),'utf8'));
+  assert.equal(report.complete,true);
+  assert.equal(report.reviewedCount,1000);
 });

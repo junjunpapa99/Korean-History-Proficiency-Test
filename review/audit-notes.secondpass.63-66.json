@@ -1,0 +1,165 @@
+{
+  "scope": "제63~66회 1차 수정본에서 x를 유지한 문항 33개를 공식 문제 본문/OCR과 재대조. Root가 보완한 66-30/31 제외. 다른 1차 수정 항목은 재검토하지 않음.",
+  "verifiedIds": [
+    "63-04",
+    "63-06",
+    "63-08",
+    "63-13",
+    "63-16",
+    "63-41",
+    "64-17",
+    "64-24",
+    "64-26",
+    "64-27",
+    "64-29",
+    "65-03",
+    "65-08",
+    "65-09",
+    "65-13",
+    "65-15",
+    "65-16",
+    "65-24",
+    "65-28",
+    "65-38",
+    "65-46",
+    "65-49",
+    "66-01",
+    "66-08",
+    "66-10",
+    "66-15",
+    "66-16",
+    "66-23",
+    "66-29",
+    "66-32",
+    "66-33",
+    "66-37",
+    "66-48"
+  ],
+  "excludedIds": [
+    "66-30",
+    "66-31"
+  ],
+  "changedIds": [
+    "63-06",
+    "63-13",
+    "65-03",
+    "65-24",
+    "65-46"
+  ],
+  "changes": [
+    {
+      "id": "63-06",
+      "fields": [
+        "x"
+      ],
+      "reason": "(가)는 인물 이름이 아니라 최치원의 활동을 채우는 빈칸이다. 기존 해설의 빈칸 지칭을 바로잡고 청방인문표의 저자를 강수로 명시.",
+      "evidence": [
+        "ocr/63-06.txt",
+        "ocr/65-08.txt"
+      ]
+    },
+    {
+      "id": "63-13",
+      "fields": [
+        "x"
+      ],
+      "reason": "(가)는 국자감이라는 기관명이 아니라 관학 진흥 정책을 넣는 자리이다. 양현고 설치라는 정답 정책으로 설명을 바로잡음.",
+      "evidence": [
+        "ocr/63-13.txt"
+      ]
+    },
+    {
+      "id": "65-03",
+      "fields": [
+        "subject"
+      ],
+      "reason": "정답 탐구 활동은 공주의 무령왕·왕비 무덤 답사로, 대외 관계·전쟁보다 문화·사상이 적절. 백제 한 시대 중심이므로 e=1 유지.",
+      "evidence": [
+        "ocr/65-03.txt"
+      ]
+    },
+    {
+      "id": "65-24",
+      "fields": [
+        "subject"
+      ],
+      "reason": "정답의 핵심은 신해통공과 시전 상인의 특권 축소이므로 경제·사회로 분류.",
+      "evidence": [
+        "ocr/65-24.txt"
+      ]
+    },
+    {
+      "id": "65-46",
+      "fields": [
+        "x"
+      ],
+      "reason": "기존 해설이 ④에 ⑤ 국가 보위 비상 대책 위원회를 잘못 대응시켰고 실제 ④ 푸에블로호 설명이 누락됨. 실제 다섯 선지 순서와 1968년/1980년을 명확히 반영.",
+      "evidence": [
+        "ocr/65-46.txt",
+        "ocr-input/65-46.png",
+        "https://db.history.go.kr/diachronic/level.do?levelId=tcct_1968_01_23",
+        "https://contents.history.go.kr/front/hm/view.do?levelId=hm_153_0020&treeId=010101"
+      ]
+    }
+  ],
+  "officialSources": [
+    {
+      "session": 66,
+      "kind": "questions",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202308131157406580",
+      "file": "66-questions.pdf"
+    },
+    {
+      "session": 66,
+      "kind": "answers",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202308131157407821",
+      "file": "66-answers.pdf"
+    },
+    {
+      "session": 65,
+      "kind": "questions",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202306170100293950",
+      "file": "65-questions.pdf"
+    },
+    {
+      "session": 65,
+      "kind": "answers",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202306170100295101",
+      "file": "65-answers.pdf"
+    },
+    {
+      "session": 64,
+      "kind": "questions",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202304150208567920",
+      "file": "64-questions.pdf"
+    },
+    {
+      "session": 64,
+      "kind": "answers",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202304150208571061",
+      "file": "64-answers.pdf"
+    },
+    {
+      "session": 63,
+      "kind": "questions",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202302210241560190",
+      "file": "63-questions.pdf"
+    },
+    {
+      "session": 63,
+      "kind": "answers",
+      "url": "https://www.historyexam.go.kr/atchFile/FileDown.do?atch_file_id=B_202302210241560901",
+      "file": "63-answers.pdf"
+    }
+  ],
+  "validation": {
+    "verifiedCount": 33,
+    "explanationsChanged": 3,
+    "classificationOnlyChanges": 2,
+    "answersAndPointsChanged": false,
+    "untouchedSessions": [
+      64,
+      66
+    ]
+  }
+}
