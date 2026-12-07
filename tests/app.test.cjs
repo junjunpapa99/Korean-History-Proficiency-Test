@@ -60,7 +60,7 @@ test('all 1,000 questions, points, answers, and case-sensitive image paths are v
   }
   for (const q of data) {
     assert.ok(Number.isInteger(q.a) && q.a>=0 && q.a<=5, q.id);
-    for (const key of ['img','fig','context']) if(q[key]) assert.ok(files.has(q[key]),q[key]);
+    for (const key of ['img','fig','context','fullImage']) if(q[key]) assert.ok(files.has(q[key]),q[key]);
   }
 });
 
@@ -270,4 +270,33 @@ test('all 1,000 questions have reviewed era and subject classifications', () => 
   const report=JSON.parse(fs.readFileSync(path.join(root,'review','content-audit.json'),'utf8'));
   assert.equal(report.complete,true);
   assert.equal(report.reviewedCount,1000);
+});
+
+test('every question renders its complete official source image', () => {
+  const a=app();
+  const report=JSON.parse(fs.readFileSync(path.join(root,'review','image-audit.json'),'utf8'));
+  assert.equal(report.questionCount,1000);
+  assert.equal(report.visualReviewedCount,1000);
+  const sources=new Map(report.questions.map(q=>[q.id,q]));
+  assert.equal(sources.size,1000);
+  for(const q of a.run('DATA')){
+    const source=sources.get(q.id);
+    assert.equal(q.fullImage,source.image,q.id);
+    assert.ok(source.width>600&&source.height>200,q.id);
+    assert.ok(source.page>=1&&source.page<=12,q.id);
+  }
+  assert.equal(a.run(`DATA.every(q=>{solve={list:[q],idx:0,answered:{},mode:'free',showExp:{}};return viewSolve().includes('src="images/'+q.fullImage+'"')&&viewSolve().includes('data-full="true"');})`),true);
+});
+
+test('reported missing passages use complete source images and offer zoom', () => {
+  const a=app();
+  for(const id of ['80-12','80-14','72-35']){
+    a.run(`openQ(${JSON.stringify(id)})`);
+    const html=a.run('viewSolve()');
+    const q=a.run(`BY_ID[${JSON.stringify(id)}]`);
+    assert.ok(html.includes('images/'+q.fullImage));
+    assert.ok(html.includes('문제 크게 보기'));
+    assert.ok(!html.includes('class="qtext"'));
+    if(q.fig)assert.ok(!html.includes('src="images/'+q.fig+'"'));
+  }
 });
