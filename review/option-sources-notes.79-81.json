@@ -1,0 +1,78 @@
+{
+  "scope": "79·80·81회 150문항 750개 선지 해설",
+  "method": "원본 OCR과 종합 해설을 함께 읽고 독자적으로 작성하였다. 그림 선지·지도·연표는 공식 문제의 fullImage를 직접 확인하였다. 식별 또는 연대가 불확실한 항목은 아래 공공 사료·박물관·백과 자료로 확인하였다.",
+  "imageReviews": ["79-06", "79-11", "79-17", "79-33", "79-38", "80-03", "80-13", "80-14", "81-01", "81-06", "81-12", "81-18", "81-21", "81-25", "81-36"],
+  "sources": [
+    {
+      "ids": ["79-14"],
+      "claim": "묘청의 난은 1135년 발생했고 김부식의 서경성 함락과 최종 진압은 1136년이다. 기존 종합 해설의 진압 연도를 수정하였다.",
+      "urls": ["https://db.history.go.kr/goryeo/level.do?levelId=muds_006r_0010_0180", "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_20&levelId=kc_n201400"]
+    },
+    {
+      "ids": ["79-11"],
+      "claim": "①의 두 부처가 나란히 앉은 불상은 발해의 이불병좌상이다. ③의 광배 있는 입상은 고구려의 금동 연가7년명 여래 입상이다.",
+      "urls": ["https://contents.history.go.kr/mobile/eh/view.do?levelId=eh_r0120_0010", "https://encykorea.aks.ac.kr/Article/E0044496", "https://encykorea.aks.ac.kr/Article/E0036666"]
+    },
+    {
+      "ids": ["79-36", "81-36"],
+      "claim": "숭무학교는 이근영 등이 멕시코에 설립한 군사 교육 기관이다. 원본의 숭무학교를 OCR이 승무학교로 오독한 부분을 바로 읽었다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0032067", "https://search.i815.or.kr/dictionary/detail/print.do?id=10676"]
+    },
+    {
+      "ids": ["79-38"],
+      "claim": "②의 원본 명칭은 동광 회사가 아니라 농광 회사이다. 농광 회사는 1904년 일본의 황무지 개간권 요구에 맞서 설립되었다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0013083"]
+    },
+    {
+      "ids": ["80-06"],
+      "claim": "대통력은 고려 공민왕 19년인 1370년에 들어온 명의 역법으로 신문왕의 정책이 아니다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0036603", "https://encykorea.aks.ac.kr/Article/E0055878"]
+    },
+    {
+      "ids": ["80-12"],
+      "claim": "반전도감은 원 간섭기에 국왕의 원 입조 비용을 조달한 기구이다. 충렬왕 때의 반전색과 충숙왕 때의 반전도감을 구별하며 해설에서는 기능을 중심으로 설명하였다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0060334", "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003168266"]
+    },
+    {
+      "ids": ["80-13", "81-18"],
+      "claim": "각 문항 ②는 상단의 네모 구멍과 농경 장면이 있는 농경문 청동기이다. 검파형 동기와 혼동하지 않도록 실제 원본을 대조하고 유물명을 명시하였다.",
+      "urls": ["https://www.museum.go.kr/MUSEUM/contents/M0501000000.do?relicRecommendId=16898&schM=view"]
+    },
+    {
+      "ids": ["80-18"],
+      "claim": "비격진천뢰를 발명한 사람은 조선 선조 때의 이장손으로 고려의 최무선과 구별된다.",
+      "urls": ["https://online.gogung.go.kr/gogung/pgm/psgudMng/view.do?cl=&gubunCd=PSGUD_007&menuNo=800067&pageIndex=&pn=&psgudSn=358173&searchClCd=&searchCondition=&searchKeyword="]
+    },
+    {
+      "ids": ["80-27", "81-09"],
+      "claim": "오월에 사신을 보내 검교태보의 직을 받은 사람은 견훤이다. 80-27 기존 종합 해설의 ① 발해라는 설명을 수정하였다.",
+      "urls": ["https://db.history.go.kr/ancient/level.do?levelId=sg_050r_0030_0070"]
+    },
+    {
+      "ids": ["81-11"],
+      "claim": "국자감의 명칭은 충선왕 때 성균관으로 바뀌었으며, 공민왕이 국자감으로 환원한 뒤 1362년 다시 성균관으로 고쳤다. 선지의 국자감 개칭·유학 강화는 공민왕의 관학 정비와 연결하여 설명하였다.",
+      "urls": ["https://contents.history.go.kr/front/tg/view.do?ganada=&levelId=tg_002_0340&pageUnit=10&treeId=0209", "https://db.history.go.kr/id/kr_076r_0010_0220_0010"]
+    },
+    {
+      "ids": ["81-19"],
+      "claim": "해동제국기는 신숙주가 일본 사행 경험과 외교 실무를 바탕으로 1471년에 편찬하였다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0073217", "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_r300861"]
+    },
+    {
+      "ids": ["81-25"],
+      "claim": "④는 강세황의 영통동구도이다. ⑤는 김홍도의 추성부도로, 구양수의 추성부를 그린 가로로 긴 산수화이다. 매화서옥도 계열이라는 임시 추정은 폐기하고 원본 및 공공 자료로 확정하였다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0037793", "https://encykorea.aks.ac.kr/Article/E0067082", "https://www.museum.go.kr/MUSEUM/contents/M0504000000.do?relicId=36551501&schM=view"]
+    },
+    {
+      "ids": ["81-27"],
+      "claim": "양명학을 중심으로 강화학파를 형성한 인물은 정제두이다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0001537"]
+    },
+    {
+      "ids": ["81-29"],
+      "claim": "해조신문은 최봉준의 재정 지원으로 연해주에서 발간한 한글 신문이며 최익현의 사업이 아니다.",
+      "urls": ["https://encykorea.aks.ac.kr/Article/E0062742", "https://contents.history.go.kr/front/tg/view.do?ganada=%EC%A0%84%EC%B2%B4&levelId=tg_004_1400&pageUnit=10&treeId=0106"]
+    }
+  ],
+  "validation": "각 회차 50개 ID와 각 ID별 길이 5의 비어 있지 않은 해설 배열을 확인하였다. 원본 정답 번호와 배점은 변경하지 않았다. 부정형 문항은 시기 조건 불일치와 사실 오류를 구분하였다."
+}

@@ -1,0 +1,22 @@
+{
+  "session": 62,
+  "questionCount": 50,
+  "choiceExplanations": 250,
+  "method": "現 검토 해설과 공식 문항 좌표에서 추출한 원문·원본 전체 이미지를 대조하고 각 선지를 개별 설명했다. 그림 5번과 13번은 원본을 확대해 식별했다.",
+  "checks": [
+    "62-05: 분황사 모전석탑, 정혜사지 십삼층석탑, 미륵사지석탑, 발해 영광탑, 감은사지 삼층석탑 식별",
+    "62-13: ㄴ은 백제 무령왕릉 석수이며 호자가 아님을 국가유산 자료로 확인",
+    "62-14: 기존 x의 다인철소 항전 연도를 삭제하고 몽골 침입기로 명확화",
+    "62-35: 단연보국채 논설은 신채호 관련 연구를 반영한 한국 세계기록유산 안내로 확인. 오래된 장지연 귀속 자료와 차이가 있어 논설 제목과 헐버트의 활동 구별을 중심으로 설명",
+    "부정형 24·29번과 ㄱ~ㄹ 조합형 13·27·48·49번은 정답이 되는 이유를 별도로 설명"
+  ],
+  "supportingUrls": [
+    "https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_010_0020_0010_0020",
+    "https://contents.history.go.kr/mobile/tg/view.do?ganada=&levelId=tg_004_0110&pageUnit=10&subjectCode=all&tabId=02",
+    "https://contents.history.go.kr/front/km/view.do?levelId=km_008_0040_0030_0030",
+    "https://encykorea.aks.ac.kr/Article/E0028448",
+    "https://encykorea.aks.ac.kr/Article/E0000366",
+    "https://db.history.go.kr/modern/level.do?levelId=hdsr_010_0030_0020_0030",
+    "https://kmowkc.org/front/heritage/detail.do?heritageId=U015&storyId=U015_ST00014&type=story"
+  ]
+}

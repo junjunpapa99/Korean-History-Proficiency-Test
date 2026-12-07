@@ -300,3 +300,45 @@ test('reported missing passages use complete source images and offer zoom', () =
     if(q.fig)assert.ok(!html.includes('src="images/'+q.fig+'"'));
   }
 });
+
+test('all questions have five substantive option explanations', () => {
+  const a=app();
+  const report=JSON.parse(fs.readFileSync(path.join(root,'review','option-audit.json'),'utf8'));
+  assert.equal(report.complete,true);
+  assert.equal(report.reviewedQuestionCount,1000);
+  assert.equal(report.choiceExplanationCount,5000);
+  for(const q of a.run('DATA')){
+    assert.equal(q.optionExplanations.length,5,q.id);
+    for(const note of q.optionExplanations)assert.ok(typeof note==='string'&&note.length>=15,q.id);
+    assert.ok(new Set(q.optionExplanations).size>=4,q.id);
+  }
+});
+
+test('option explanations escape text and distinguish answer from factual truth', () => {
+  const a=app();
+  const notes=['<script>①</script>','둘째 선지','셋째 선지','넷째 선지','다섯째 선지'];
+  const markup=a.run(`renderOptionExplanations({a:3,optionExplanations:${JSON.stringify(notes)}})`);
+  assert.equal((markup.match(/<li class="choice-note /g)||[]).length,5);
+  assert.ok(markup.includes('&lt;script&gt;'));
+  assert.ok(!markup.includes('<script>'));
+  assert.equal((markup.match(/정답 선택지/g)||[]).length,1);
+  assert.ok(!markup.includes('옳은 설명'));
+  const annulled=a.run('renderOptionExplanations(BY_ID["63-42"])');
+  assert.ok(annulled.includes('전원 정답 처리'));
+  assert.ok(!annulled.includes('정답 선택지'));
+});
+
+test('question search includes individual option explanations', () => {
+  const a=app();
+  assert.equal(a.run('questionSearch({id:"sample",optionExplanations:["북학파의 연행 경험"]},"연행 경험")'),true);
+  assert.equal(a.run('questionSearch({id:"sample",optionExplanations:["북학파의 연행 경험"]},"없는 검색어")'),false);
+});
+
+test('only images still used by the app remain in the delivery folder', () => {
+  const a=app();
+  const used=new Set(a.run('DATA').flatMap(q=>[q.fullImage,q.context].filter(Boolean)));
+  const files=fs.readdirSync(path.join(root,'images')).filter(f=>/\.(webp|png|jpe?g|gif|svg)$/i.test(f));
+  assert.equal(used.size,1006);
+  assert.equal(files.length,used.size);
+  for(const file of files)assert.ok(used.has(file),file+' is unused');
+});
